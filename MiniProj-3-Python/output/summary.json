@@ -1,0 +1,229 @@
+{
+  "generated_at": "2026-04-29T10:12:51.380369+00:00",
+  "total": 12,
+  "by_severity": {
+    "critical": 4,
+    "low": 3,
+    "high": 1,
+    "medium": 4
+  },
+  "by_type": {
+    "network": 6,
+    "security": 4,
+    "app": 2
+  },
+  "by_team": {
+    "DBA Team": 1,
+    "Security Team": 4,
+    "Backend Team": 2,
+    "Network Team": 3,
+    "Payments Team": 1,
+    "DevOps Team": 1
+  },
+  "incidents": [
+    {
+      "id": "INC001",
+      "title": "Database connection timeout on prod-db01",
+      "description": "Production database prod-db01 at 10.0.1.5 is experiencing TCP connection timeouts. All services depending on this DB are down. Outage affecting entire checkout pipeline.",
+      "reported_by": "monitoring-bot",
+      "timestamp": "2024-08-15T08:20:00+00:00",
+      "assigned_team": "DBA Team",
+      "severity": "critical",
+      "incident_type": "network",
+      "ticket_ids": {
+        "snow": "MOCK-SNOW-001",
+        "jira": "MOCK-JIRA-001",
+        "azure": "MOCK-AZURE-001"
+      },
+      "affected_host": "prod-db01",
+      "protocol": "TCP"
+    },
+    {
+      "id": "INC004",
+      "title": "Network switch offline in DC rack B",
+      "description": "Core switch SW-RACK-B at IP 10.2.0.1 is offline. ICMP ping failing. VLAN 10 and VLAN 20 traffic disrupted. Multiple servers in rack B unreachable.",
+      "reported_by": "network-monitor",
+      "timestamp": "2024-08-15T10:15:00+00:00",
+      "assigned_team": "Network Team",
+      "severity": "critical",
+      "incident_type": "network",
+      "ticket_ids": {
+        "snow": "MOCK-SNOW-004",
+        "jira": "MOCK-JIRA-004",
+        "azure": "MOCK-AZURE-004"
+      },
+      "affected_host": "SW-RACK-B",
+      "protocol": "ICMP"
+    },
+    {
+      "id": "INC005",
+      "title": "Ransomware signature detected on workstation",
+      "description": "Ransomware signature matching WannaCry variant detected on workstation WS-FIN-042. Malware actively encrypting files. Machine isolated from network. Production data at risk.",
+      "reported_by": "edr-agent",
+      "timestamp": "2024-08-15T10:30:00+00:00",
+      "assigned_team": "Security Team",
+      "severity": "critical",
+      "incident_type": "security",
+      "ticket_ids": {
+        "snow": "MOCK-SNOW-005",
+        "jira": "MOCK-JIRA-005",
+        "azure": "MOCK-AZURE-005"
+      },
+      "threat_type": "ransomware",
+      "source_ip": "192.168.5.42"
+    },
+    {
+      "id": "INC010",
+      "title": "Scheduled job failed \u2014 non-production env",
+      "description": "Nightly data sync job failed in staging environment. Error code: JOB-EXIT-1. No production impact. Low priority fix required before next release cycle.",
+      "reported_by": "cron-monitor",
+      "timestamp": "2024-08-15T13:00:00+00:00",
+      "assigned_team": "DevOps Team",
+      "severity": "critical",
+      "incident_type": "app",
+      "ticket_ids": {
+        "snow": "MOCK-SNOW-010",
+        "jira": "MOCK-JIRA-010",
+        "azure": "MOCK-AZURE-010"
+      },
+      "app_name": "data-sync-job",
+      "error_code": "JOB-EXIT-1"
+    },
+    {
+      "id": "INC006",
+      "title": "Payment gateway timeout \u2014 Stripe API 503",
+      "description": "Payment gateway integration returning HTTP 503 from Stripe API endpoint. Timeout after 30s. All payment transactions failing. Revenue impact confirmed.",
+      "reported_by": "apm-tool",
+      "timestamp": "2024-08-15T11:00:00+00:00",
+      "assigned_team": "Payments Team",
+      "severity": "high",
+      "incident_type": "network",
+      "ticket_ids": {
+        "snow": "MOCK-SNOW-006",
+        "jira": "MOCK-JIRA-006",
+        "azure": "MOCK-AZURE-006"
+      },
+      "affected_host": "unknown",
+      "protocol": "unknown"
+    },
+    {
+      "id": "INC007",
+      "title": "Intermittent packet loss on VLAN 30",
+      "description": "Intermittent packet loss of 15-20% observed on VLAN 30 segment. UDP traffic most affected. Slow network response from hosts in 10.3.0.0/24 subnet. Degraded performance reported.",
+      "reported_by": "netflow-monitor",
+      "timestamp": "2024-08-15T11:30:00+00:00",
+      "assigned_team": "Network Team",
+      "severity": "medium",
+      "incident_type": "network",
+      "ticket_ids": {
+        "snow": "MOCK-SNOW-007",
+        "jira": "MOCK-JIRA-007",
+        "azure": "MOCK-AZURE-007"
+      },
+      "affected_host": "10.3.0.0/24",
+      "protocol": "UDP"
+    },
+    {
+      "id": "INC008",
+      "title": "Phishing email reported by 3 employees",
+      "description": "Three employees reported receiving phishing emails impersonating IT support. Email contains malicious link. Phishing campaign targeting company credentials. Moderate threat level.",
+      "reported_by": "helpdesk",
+      "timestamp": "2024-08-15T12:00:00+00:00",
+      "assigned_team": "Security Team",
+      "severity": "medium",
+      "incident_type": "security",
+      "ticket_ids": {
+        "snow": "MOCK-SNOW-008",
+        "jira": "MOCK-JIRA-008",
+        "azure": "MOCK-AZURE-008"
+      },
+      "threat_type": "phishing",
+      "source_ip": "0.0.0.0"
+    },
+    {
+      "id": "INC009",
+      "title": "API response slow \u2014 P95 latency 4.2s",
+      "description": "User-facing API latency degraded. P95 response time is 4.2 seconds (SLA threshold: 1s). Intermittent slow queries detected in recommendation-service. Warning level.",
+      "reported_by": "apm-tool",
+      "timestamp": "2024-08-15T12:30:00+00:00",
+      "assigned_team": "Backend Team",
+      "severity": "medium",
+      "incident_type": "network",
+      "ticket_ids": {
+        "snow": "MOCK-SNOW-009",
+        "jira": "MOCK-JIRA-009",
+        "azure": "MOCK-AZURE-009"
+      },
+      "affected_host": "unknown",
+      "protocol": "unknown"
+    },
+    {
+      "id": "INC012",
+      "title": "DNS resolution intermittent on 10.2.0.0/16",
+      "description": "Intermittent DNS resolution failures reported for hosts in the 10.2.0.0/16 subnet. UDP port 53 queries occasionally timing out. Degraded name resolution affecting some services.",
+      "reported_by": "dns-monitor",
+      "timestamp": "2024-08-15T14:00:00+00:00",
+      "assigned_team": "Network Team",
+      "severity": "medium",
+      "incident_type": "network",
+      "ticket_ids": {
+        "snow": "MOCK-SNOW-012",
+        "jira": "MOCK-JIRA-012",
+        "azure": "MOCK-AZURE-012"
+      },
+      "affected_host": "dns-server-01",
+      "protocol": "UDP"
+    },
+    {
+      "id": "INC002",
+      "title": "Suspicious login attempts from unknown IP",
+      "description": "Brute-force attack detected from source IP 203.0.113.77. Multiple unauthorized login attempts against the admin portal. Security team alerted.",
+      "reported_by": "siem-system",
+      "timestamp": "2024-08-15T09:00:00+00:00",
+      "assigned_team": "Security Team",
+      "severity": "low",
+      "incident_type": "security",
+      "ticket_ids": {
+        "snow": "MOCK-SNOW-002",
+        "jira": "MOCK-JIRA-002",
+        "azure": "MOCK-AZURE-002"
+      },
+      "threat_type": "brute-force",
+      "source_ip": "203.0.113.77"
+    },
+    {
+      "id": "INC003",
+      "title": "Checkout service returning NullPointerException",
+      "description": "Application error in checkout-service v2.3.1. NullPointerException thrown at CartController.java:142 when processing orders. HTTP 500 returned to all users.",
+      "reported_by": "error-tracking",
+      "timestamp": "2024-08-15T09:45:00+00:00",
+      "assigned_team": "Backend Team",
+      "severity": "low",
+      "incident_type": "app",
+      "ticket_ids": {
+        "snow": "MOCK-SNOW-003",
+        "jira": "MOCK-JIRA-003",
+        "azure": "MOCK-AZURE-003"
+      },
+      "app_name": "checkout-service",
+      "error_code": "NPE-500"
+    },
+    {
+      "id": "INC011",
+      "title": "Minor firewall rule misconfiguration found",
+      "description": "Routine audit discovered a minor firewall rule allowing unused port 8080 from external sources. Low risk, no active exploitation detected. Misconfiguration should be corrected.",
+      "reported_by": "security-audit",
+      "timestamp": "2024-08-15T13:30:00+00:00",
+      "assigned_team": "Security Team",
+      "severity": "low",
+      "incident_type": "security",
+      "ticket_ids": {
+        "snow": "MOCK-SNOW-011",
+        "jira": "MOCK-JIRA-011",
+        "azure": "MOCK-AZURE-011"
+      },
+      "threat_type": "misconfiguration",
+      "source_ip": "0.0.0.0"
+    }
+  ]
+}
